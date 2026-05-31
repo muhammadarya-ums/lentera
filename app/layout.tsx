@@ -7,28 +7,38 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'Lentera Abhesa',
+  description: 'Belajar bahasa Bawean yuk, menghargai budaya menghargai identitas',
+
   icons: {
-    icon: [
+    icon: '/icon.png',
+    apple: '/icon.png',
+  },
+  // Tambahkan ini agar saat di-share ke WhatsApp/Sosmed logonya ikut ganti
+  openGraph: {
+    title: 'Lentera Abhesa',
+    description: 'Belajar bahasa Bawean yuk, menghargai budaya menghargai identitas',
+    url: 'https://lentera-gray.vercel.app/',
+    siteName: 'Lentera Abhesa',
+    images: [
+      
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: 'https://lentera-gray.vercel.app/icon.png', // Harus URL absolut/lengkap agar dibaca WhatsApp
+        width: 1200,
+        height: 630,
+        alt: 'Lentera Abhesa Logo',
       },
     ],
-    apple: '/apple-icon.png',
+    locale: 'id_ID',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lentera Abhesa',
+    description: 'Belajar bahasa Bawean yuk, menghargai budaya menghargai identitas',
+    images: ['https://lentera-gray.vercel.app/icon.png'],
   },
 }
-
 export default function RootLayout({
   children,
 }: Readonly<{

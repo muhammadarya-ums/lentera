@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import SearchBar from '@/components/SearchBar'
+import BottomNav from '@/components/BottomNav' // <-- Navigasi bawah dipanggil di sini
 import { searchWords, LanguageLevel, DictionaryWord } from '@/data/dictionary'
-import { Volume2, Heart } from 'lucide-react' // Menggunakan icon lucide bawaan v0
+import { Volume2, Heart } from 'lucide-react'
 
 export default function KamusPage() {
   const [query, setQuery] = useState('')
@@ -12,7 +13,7 @@ export default function KamusPage() {
   // Jalankan fungsi pencarian otomatis berdasarkan ketikan & filter yang aktif
   const filteredWords = searchWords(query, activeLevel)
 
-  // Fungsi simulasi suara player (nanti bisa dicolok ke file audio asli)
+  // Fungsi simulasi suara player
   const playAudio = (audioUrl: string) => {
     console.log(`Playing audio from: ${audioUrl}`)
     const audio = new Audio(audioUrl)
@@ -20,7 +21,9 @@ export default function KamusPage() {
   }
 
   return (
+    // 'pb-24' memastikan konten terbawah tidak terhalang oleh menu navigasi melayang
     <div className="bg-background min-h-screen pb-24">
+      
       {/* 1. BAGIAN HEADER KAMUS */}
       <div className="bg-green-800 text-white p-4 flex items-center justify-between sticky top-0 z-10">
         <button onClick={() => window.history.back()} className="text-white font-bold">
@@ -100,6 +103,10 @@ export default function KamusPage() {
           </div>
         )}
       </div>
+
+      {/* 5. MENU BOTTOM NAVIGATION (Nangkring manis di paling bawah halaman) */}
+      <BottomNav />
+
     </div>
   )
 }
